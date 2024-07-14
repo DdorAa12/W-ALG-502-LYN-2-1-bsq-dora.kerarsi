@@ -24,7 +24,11 @@ function max_square($find)
                 if ($keyv > 0 && $val != 0) {
                     // echo $val;
                     // echo ' valeur adjacente : ' . $find[$keyl][$keyv - 1] . '. ' . $find[$keyl - 1][$keyv] . ' . ' . $find[$keyl - 1][$keyv - 1] . ' min =>' . min($find[$keyl][$keyv - 1], $find[$keyl - 1][$keyv], $find[$keyl - 1][$keyv - 1]) + 1 . PHP_EOL;
-                    $find[$keyl][$keyv] = min($find[$keyl][$keyv - 1], $find[$keyl - 1][$keyv], $find[$keyl - 1][$keyv - 1]) + 1;
+                    $find[$keyl][$keyv] = min(
+                        $find[$keyl][$keyv - 1],
+                        $find[$keyl - 1][$keyv],
+                        $find[$keyl - 1][$keyv - 1]
+                    ) + 1;
                 }
             }
         }
@@ -41,34 +45,35 @@ function print_x($find, $file)
     $file = fopen($file, 'r');
     $map = [];
     while (($line = fgets($file)) !== false) {
-        echo $line;
         array_push($map, str_split(trim($line)));
     }
 
     $max = 0;
     $lgt = count($find);
-    for ($i = 1; $i < $lgt ; $i++) {
+    for ($i = 1; $i < $lgt; $i++) {
         if ($max < max($find[$i])) {
             $max = max($find[$i]);
             $tabi = $i;
             $tabj = array_search($max, $find[$i]);
         }
     }
+
     // echo 'found ' . $max;
     // echo ' j ' . $tabj;
     // echo ' i' . $tabi ;
 
     // print_r($find);
-    for ($i = ($tabi - $max) + 1; $i <= $tabi ; $i++) {
-        if($i != 0){
-            for ($j = ($tabj - $max)+ 1; $j <= $tabj;  $j++) {
+
+    for ($i = ($tabi - $max) + 1; $i <= $tabi; $i++) {
+        if ($i != 0) {
+            for ($j = ($tabj - $max) + 1; $j <= $tabj; $j++) {
                 $map[$i][$j] = 'x';
             }
         }
     }
 
-    foreach($map as $ligne ){
-        foreach($ligne as $v){
+    foreach ($map as $ligne) {
+        foreach ($ligne as $v) {
             echo $v;
         }
         echo PHP_EOL;
