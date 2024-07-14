@@ -48,18 +48,17 @@ function print_x($find, $file)
     $max = 0;
     $lgt = count($find);
     for ($i = 1; $i < $lgt ; $i++) {
-        echo $i . " ";
         if ($max < max($find[$i])) {
             $max = max($find[$i]);
             $tabi = $i;
             $tabj = array_search($max, $find[$i]);
         }
     }
-    echo 'found ' . $max;
-    echo ' j ' . $tabj;
-    echo ' i' . $tabi ;
+    // echo 'found ' . $max;
+    // echo ' j ' . $tabj;
+    // echo ' i' . $tabi ;
 
-    print_r($find);
+    // print_r($find);
     for ($i = ($tabi - $max) + 1; $i <= $tabi ; $i++) {
         if($i != 0){
             for ($j = ($tabj - $max)+ 1; $j <= $tabj;  $j++) {
