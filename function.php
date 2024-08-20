@@ -65,19 +65,11 @@ function printX($find, $file)
             }
         }
     }
-
+    array_shift($map);
     foreach ($map as $line) {
-        $bool = false;
         foreach ($line as $k => $v) {
-            if($k > 0){
                 echo $v;
-                $bool = true;
-            }
-
         }
-        if($bool){
             echo PHP_EOL;
-
-        };
     }
 }
