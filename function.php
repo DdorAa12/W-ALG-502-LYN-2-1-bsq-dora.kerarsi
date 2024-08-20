@@ -67,9 +67,17 @@ function printX($find, $file)
     }
 
     foreach ($map as $line) {
-        foreach ($line as $v) {
-            echo $v;
+        $bool = false;
+        foreach ($line as $k => $v) {
+            if($k > 0){
+                echo $v;
+                $bool = true;
+            }
+
         }
-        echo PHP_EOL;
+        if($bool){
+            echo PHP_EOL;
+
+        };
     }
 }
